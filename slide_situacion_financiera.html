@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Slide - Estado de Situación Financiera</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #f0f2f5;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    padding: 20px;
+  }
+
+  .slide {
+    width: 1280px;
+    height: 720px;
+    background: #ffffff;
+    display: grid;
+    grid-template-rows: auto 1fr;
+    overflow: hidden;
+    box-shadow: 0 4px 24px rgba(0,0,0,0.12);
+  }
+
+  /* HEADER */
+  .header {
+    background: #1a3a5c;
+    padding: 22px 40px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+
+  .header-left {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+  }
+
+  .header-tag {
+    font-size: 11px;
+    font-weight: 600;
+    color: #7fb3d3;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+  }
+
+  .header-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: #ffffff;
+  }
+
+  .header-right {
+    font-size: 12px;
+    color: #7fb3d3;
+    text-align: right;
+    line-height: 1.5;
+  }
+
+  /* BODY */
+  .body {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 0;
+    padding: 28px 36px;
+    gap: 20px;
+  }
+
+  /* CARD BASE */
+  .card {
+    background: #f8f9fb;
+    border-radius: 8px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    border-top: 3px solid transparent;
+  }
+
+  .card-label {
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+
+  .card-title {
+    font-size: 14px;
+    font-weight: 600;
+    color: #1a3a5c;
+    line-height: 1.4;
+  }
+
+  /* CARD 1 — Error */
+  .card-error { border-top-color: #c0392b; }
+  .card-error .card-label { color: #c0392b; }
+
+  .table-compare {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 12px;
+  }
+
+  .table-compare th {
+    padding: 6px 8px;
+    font-weight: 600;
+    font-size: 11px;
+    text-align: left;
+  }
+
+  .table-compare td {
+    padding: 6px 8px;
+    border-top: 1px solid #e4e8ed;
+    color: #444;
+    font-size: 12px;
+    line-height: 1.4;
+  }
+
+  .th-antes { background: #fdecea; color: #c0392b; }
+  .th-despues { background: #e8f5e9; color: #1e7e34; }
+
+  .tag-antes {
+    display: inline-block;
+    background: #fdecea;
+    color: #c0392b;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-bottom: 4px;
+  }
+
+  .tag-despues {
+    display: inline-block;
+    background: #e8f5e9;
+    color: #1e7e34;
+    font-size: 10px;
+    font-weight: 600;
+    padding: 2px 6px;
+    border-radius: 3px;
+    margin-bottom: 4px;
+  }
+
+  .num { font-weight: 600; color: #1a3a5c; }
+
+  /* CARD 2 — Norma */
+  .card-norma { border-top-color: #e67e22; }
+  .card-norma .card-label { color: #e67e22; }
+
+  .norma-box {
+    background: #fff8f0;
+    border: 1px solid #f0c080;
+    border-radius: 6px;
+    padding: 12px 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .norma-name {
+    font-size: 15px;
+    font-weight: 700;
+    color: #c0720a;
+  }
+
+  .norma-parrafo {
+    font-size: 11px;
+    color: #888;
+    font-weight: 500;
+  }
+
+  .norma-desc {
+    font-size: 12px;
+    color: #555;
+    line-height: 1.5;
+    margin-top: 4px;
+  }
+
+  .monto-highlight {
+    margin-top: 8px;
+    background: #1a3a5c;
+    color: #ffffff;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+  }
+
+  .monto-sub {
+    font-size: 10px;
+    font-weight: 400;
+    opacity: 0.8;
+    display: block;
+    margin-top: 2px;
+  }
+
+  /* CARD 3 — Corrección */
+  .card-corr { border-top-color: #27ae60; }
+  .card-corr .card-label { color: #27ae60; }
+
+  .corr-step {
+    display: flex;
+    gap: 10px;
+    align-items: flex-start;
+  }
+
+  .step-num {
+    min-width: 22px;
+    height: 22px;
+    background: #27ae60;
+    color: white;
+    border-radius: 50%;
+    font-size: 11px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-top: 1px;
+  }
+
+  .step-text {
+    font-size: 12px;
+    color: #444;
+    line-height: 1.5;
+  }
+
+  .step-text strong { color: #1a3a5c; }
+
+  .impacto-box {
+    margin-top: auto;
+    background: #e8f5e9;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 11px;
+    color: #1e7e34;
+    font-weight: 500;
+    text-align: center;
+    line-height: 1.4;
+  }
+
+  /* FOOTER */
+  .footer {
+    grid-column: 1 / -1;
+    background: #f0f2f5;
+    border-top: 1px solid #dde2e8;
+    padding: 10px 36px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 10px;
+    color: #999;
+  }
+</style>
+</head>
+<body>
+<div class="slide" data-document-role="page" data-label="Estado de Situación Financiera">
+
+  <!-- HEADER -->
+  <div class="header">
+    <div class="header-left">
+      <span class="header-tag">Análisis de Estados Financieros</span>
+      <span class="header-title">Estado de Situación Financiera — Error de Revelación</span>
+    </div>
+    <div class="header-right">
+      Saga Falabella S.A.<br>
+      Ejercicio 31 dic. 2025
+    </div>
+  </div>
+
+  <!-- BODY -->
+  <div class="body">
+
+    <!-- CARD 1: ERROR -->
+    <div class="card card-error">
+      <span class="card-label">Error Identificado</span>
+      <span class="card-title">Deuda con relacionadas sin condiciones completas</span>
+
+      <div>
+        <span class="tag-antes">ANTES</span>
+        <table class="table-compare">
+          <tr>
+            <td>CxP relacionadas corriente</td>
+            <td class="num">S/164,315 miles</td>
+          </tr>
+          <tr>
+            <td>CxP relacionadas no corriente</td>
+            <td class="num">S/326,712 miles</td>
+          </tr>
+          <tr>
+            <td><strong>Total</strong></td>
+            <td class="num">S/491,027 miles</td>
+          </tr>
+        </table>
+      </div>
+
+      <div style="font-size:12px; color:#666; line-height:1.5;">
+        La Nota 31 solo menciona tasas (5.23%–7.30%) y vencimientos hasta 2029, 
+        pero <strong>no detalla calendario de pagos ni garantías</strong> 
+        de la deuda no corriente con la matriz.
+      </div>
+    </div>
+
+    <!-- CARD 2: NORMA -->
+    <div class="card card-norma">
+      <span class="card-label">Norma Incumplida</span>
+      <span class="card-title">NIC 24 — Partes Relacionadas</span>
+
+      <div class="norma-box">
+        <span class="norma-name">NIC 24</span>
+        <span class="norma-parrafo">Párrafo 18(b)</span>
+        <span class="norma-desc">
+          Exige revelar los <strong>términos y condiciones completos</strong> 
+          de los saldos con partes relacionadas, incluyendo si están 
+          garantizados y la naturaleza de la contraprestación.
+        </span>
+      </div>
+
+      <div class="monto-highlight">
+        S/491,027 miles
+        <span class="monto-sub">≈ 30% del pasivo total (S/1,676,563 miles)</span>
+      </div>
+
+      <div style="font-size:11px; color:#888; line-height:1.5;">
+        Principal acreedor: <strong>Inverfal Perú S.A.A.</strong> 
+        (matriz con 98.79% de participación) — S/340,699 miles
+      </div>
+    </div>
+
+    <!-- CARD 3: CORRECCIÓN -->
+    <div class="card card-corr">
+      <span class="card-label">Corrección Propuesta</span>
+      <span class="card-title">Agregar en Nota 31 información completa</span>
+
+      <div class="corr-step">
+        <span class="step-num">1</span>
+        <span class="step-text">
+          Incluir <strong>calendario anual de vencimientos</strong> 
+          de la deuda no corriente (S/326,712 miles)
+        </span>
+      </div>
+
+      <div class="corr-step">
+        <span class="step-num">2</span>
+        <span class="step-text">
+          Especificar si existen <strong>garantías reales o personales</strong> 
+          asociadas a los préstamos con Inverfal Perú S.A.A.
+        </span>
+      </div>
+
+      <div class="corr-step">
+        <span class="step-num">3</span>
+        <span class="step-text">
+          Indicar si existen <strong>cláusulas de aceleración</strong> 
+          o condiciones de renegociación pactadas
+        </span>
+      </div>
+
+      <div class="impacto-box">
+        ✓ Corrección de revelación — las cifras no cambian<br>
+        Mayor transparencia para el accionista minoritario
+      </div>
+    </div>
+
+  </div>
+
+</div>
+</body>
+</html>
